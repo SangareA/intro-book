@@ -26,6 +26,13 @@ void loop()
   float temperature = dht.readTemperature();
   float humidity = dht.readHumidity();
   
+  // The library returns NaN when the sensor does not answer
+  if (isnan(temperature) || isnan(humidity)) {
+    Serial.println("Failed to read from DHT sensor, check the wiring");
+    delay(500);
+    return;
+  }
+  
   // Display temperature
   Serial.print("Temperature: ");
   Serial.print((int)temperature);
